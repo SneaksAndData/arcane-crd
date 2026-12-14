@@ -60,43 +60,101 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 {{- end }}
 
-
-{{- define "rbac.apiGroups" }}
-apiGroups:
-  - auth.sneaksanddata.com
+{{/*
+Create the name of the service account to use
+*/}}
+{{- define "app.serviceAccountName" -}}
+{{- if .Values.serviceAccount.create }}
+{{- default (include "app.fullname" .) .Values.serviceAccount.name }}
+{{- else }}
+{{- default "default" .Values.serviceAccount.name }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.identityProvider" }}
-resources:
-  - identity-providers
+{{/*
+Generate the job editor cluster role name
+*/}}
+{{- define "app.clusteRole.jobEditor" -}}
+{{- if .Values.rbac.clusterRole.jobEditor.nameOverride }}
+{{- .Values.rbac.clusterRole.jobEditor.nameOverride }}
+{{- else }}
+{{- printf "%s-job-editor" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.externalIdentity" }}
-resources:
-  - external-identities
+{{/*
+Generate the job viewer cluster role name
+*/}}
+{{- define "app.clusteRole.jobViewer" -}}
+{{- if .Values.rbac.clusterRole.jobViewer.nameOverride }}
+{{- .Values.rbac.clusterRole.jobViewer.nameOverride }}
+{{- else }}
+{{- printf "%s-job-viewer" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.cedarEntity" }}
-resources:
-  - cedar-entities
+{{/*
+Generate the job template editor cluster role name
+*/}}
+{{- define "app.clusteRole.jobTemplateEditor" -}}
+{{- if .Values.rbac.clusterRole.jobTemplateEditor.nameOverride }}
+{{- .Values.rbac.clusterRole.jobTemplateEditor.nameOverride }}
+{{- else }}
+{{- printf "%s-job-template-editor" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.schema" }}
-resources:
-  - schemas
+{{/*
+Generate the job template viewer cluster role name
+*/}}
+{{- define "app.clusteRole.jobTemplateViewer" -}}
+{{- if .Values.rbac.clusterRole.jobTemplateViewer.nameOverride }}
+{{- .Values.rbac.clusterRole.jobTemplateViewer.nameOverride }}
+{{- else }}
+{{- printf "%s-job-template-viewer" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.actionDiscovery" }}
-resources:
-  - action-discovery-documents
+{{/*
+Generate the job template editor cluster role name
+*/}}
+{{- define "app.clusteRole.streamClassEditor" -}}
+{{- if .Values.rbac.clusterRole.streamClassEditor.nameOverride }}
+{{- .Values.rbac.clusterRole.streamClassEditor.nameOverride }}
+{{- else }}
+{{- printf "%s-stream-class-editor" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.resourceDiscovery" }}
-resources:
-  - resource-discovery-documents
+{{/*
+Generate the job template viewer cluster role name
+*/}}
+{{- define "app.clusteRole.streamClassViewer" -}}
+{{- if .Values.rbac.clusterRole.streamClassViewer.nameOverride }}
+{{- .Values.rbac.clusterRole.streamClassViewer.nameOverride }}
+{{- else }}
+{{- printf "%s-stream-class-viewer" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
 
-{{- define "rbac.resources.policySet" }}
-resources:
-  - policy-documents
+{{/*
+Generate the job template viewer cluster role name
+*/}}
+{{- define "app.clusteRole.backfillRequestViewer" -}}
+{{- if .Values.rbac.clusterRole.backfillRequestViewer.nameOverride }}
+{{- .Values.rbac.clusterRole.backfillRequestViewer.nameOverride }}
+{{- else }}
+{{- printf "%s-backfill-request-viewer" (include "app.fullname" .) }}
+{{- end }}
+{{- end }}
+
+{{/*
+Generate the job template viewer cluster role name
+*/}}
+{{- define "app.clusteRole.backfillRequestEditor" -}}
+{{- if .Values.rbac.clusterRole.backfillRequestEditor.nameOverride }}
+{{- .Values.rbac.clusterRole.backfillRequestEditor.nameOverride }}
+{{- else }}
+{{- printf "%s-backfill-request-editor" (include "app.fullname" .) }}
+{{- end }}
 {{- end }}
